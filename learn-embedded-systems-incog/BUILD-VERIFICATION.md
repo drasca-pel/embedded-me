@@ -1,25 +1,39 @@
-# V6 verification record
+# INCOG Embedded Academy V9 — Build Verification
 
-## Source and content checks completed
+## Source and scope
+- Base application: uploaded `INCOG-Embedded-Academy-Dark-Mode-v7(1).zip` (package version 7.0.0).
+- Theme reference: uploaded `INCOG-Embedded-Academy-Themes-v8(1).zip` (package version 2.0.0).
+- V7 remains the curriculum and application foundation. V8 contributes the six palette definitions and theme-selection design; its older curriculum/application is not used.
 
-- TypeScript/TSX syntax transpilation check: passed for the application source files.
-- Strict TypeScript check against temporary ambient declarations for unavailable framework packages: passed. This checks the project's own source types, but is not a replacement for checking against the installed Next.js/React package declarations.
-- CSS parsed successfully with PostCSS.
-- Curriculum integrity check: 17 learning paths, 124 modules and 308 lessons.
-- No duplicate course-module IDs or lesson IDs.
-- No incomplete lesson records in the required curriculum fields.
-- Every lesson has assumptions, reasoning guidance, common pitfalls, practice prompts and a practical investigation.
-- 44 high-priority lessons have additional topic-specific equation, derivation, boundary and worked-practice enrichment.
-- Reference Desk data: 40 glossary entries and 19 equation references.
+## Preserved V7 content
+- 17 learning paths
+- 124 modules
+- 308 lessons
+- Textbook lesson structure and lesson enrichment
+- Diagrams and engineering illustrations
+- Reference Desk (glossary and equations)
+- Local lesson-progress storage
+- Existing course, module, lesson, and reference navigation
+
+## V9 theme integration
+- Premium Ivory
+- Midnight Blue
+- Midnight Green
+- Obsidian Gold
+- Royal Plum
+- Arctic Slate
+
+The selected theme is stored in browser local storage. Existing V7 `light` preference migrates to Premium Ivory; the new six-theme preference uses a separate storage key. Theme loading is gated so the initial default does not overwrite a saved selection.
+
+## Checks performed
+- ZIP integrity for both uploaded source archives: passed.
+- V9 TSX transpilation using the installed TypeScript compiler: passed with no syntax diagnostics.
+- V9 CSS parsing using PostCSS: passed.
+- Curriculum data evaluated from the V9 source: 17 paths, 124 modules, 308 lessons.
+- Six theme IDs and labels present in the V9 academy component: passed.
 
 ## Not verified in this environment
+- Full `next build` / `npm run build`: not completed because dependency installation timed out and the project dependencies were not available locally.
+- Browser visual QA, mobile-device QA, and live Vercel deployment: not performed.
 
-A full Next.js production build was not completed. Installing the project dependencies from the package registry repeatedly timed out in the build environment, and the project does not include `node_modules` in the archive. After extracting the project on a machine with npm registry access, run:
-
-```bash
-npm install
-npm run typecheck
-npm run build
-```
-
-Resolve any environment-specific build errors before deploying. Do not treat the static checks above as proof that a production deployment has succeeded.
+Run `npm install` and `npm run build` from this project directory before deployment.

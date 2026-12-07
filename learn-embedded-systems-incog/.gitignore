@@ -1,7 +1,8 @@
-node_modules
-.next
-out
+node_modules/
+.next/
+out/
 .env*
+.vercel/
 .DS_Store
-.vercel
 *.log
+*.tsbuildinfo

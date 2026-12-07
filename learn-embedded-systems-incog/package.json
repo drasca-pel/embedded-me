@@ -1,12 +1,13 @@
 {
   "name": "learn-embedded-systems-incog",
-  "version": "2.0.0",
+  "version": "9.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -19,5 +20,9 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.7.2"
+  },
+  "description": "Complete INCOG embedded engineering academy with 17 learning paths, 308 lessons, diagrams, reference desk, local progress and six independent colour themes.",
+  "engines": {
+    "node": ">=20.9.0"
   }
 }
